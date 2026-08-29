@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Süfrə — Azərbaycan Milli Mətbəxi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#2F5233;
+    --green-mid:#4F7942;
+    --green-pale:#EAF2E4;
+    --gold:#D9A441;
+    --gold-light:#F3C969;
+    --cream:#FBF6EA;
+    --text-dark:#24301F;
+    --text-soft:#5B6B54;
+    --white:#FFFFFF;
+    --shadow: 0 10px 30px rgba(47,82,51,0.10);
+    --radius: 16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito Sans', sans-serif;
+    background:var(--cream);
+    color:var(--text-dark);
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    color:var(--green-deep);
+  }
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img,svg{display:block;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  /* Buta (paisley) motif - signature Azerbaijani ornament, used as watermark + divider */
+  .buta{ width:1em; height:1em; display:inline-block; }
+  .buta svg{ width:100%; height:100%; }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--white);
+    border-bottom:1px solid rgba(47,82,51,0.08);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; gap:16px; flex-wrap:wrap;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.6rem; font-weight:700; color:var(--green-deep);
+  }
+  .logo .buta{ width:1.4em; height:1.4em; color:var(--gold); }
+  .logo .buta svg{ fill:var(--gold); }
+
+  nav.main-nav{ display:flex; gap:26px; }
+  nav.main-nav a{
+    font-weight:700; font-size:0.95rem; color:var(--text-dark);
+    padding:6px 2px; border-bottom:2px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  nav.main-nav a:hover{ border-color:var(--gold); color:var(--green-deep); }
+
+  .header-actions{ display:flex; align-items:center; gap:14px; }
+
+  .lang-switch{
+    display:flex; background:var(--green-pale); border-radius:999px; padding:3px;
+  }
+  .lang-switch button{
+    background:transparent; padding:6px 11px; border-radius:999px;
+    font-size:0.78rem; font-weight:800; letter-spacing:.03em;
+    color:var(--text-soft);
+  }
+  .lang-switch button.active{ background:var(--green-deep); color:var(--white); }
+
+  .icon-btn{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    width:42px; height:42px; border-radius:50%; background:var(--green-pale);
+    color:var(--green-deep); transition:background .2s;
+  }
+  .icon-btn:hover{ background:var(--gold-light); }
+  .icon-btn .badge{
+    position:absolute; top:-4px; right:-4px; min-width:19px; height:19px; padding:0 4px;
+    background:var(--gold); color:var(--white); font-size:0.68rem; font-weight:800;
+    border-radius:999px; display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--white);
+  }
+
+  .bonus-pill{
+    display:flex; align-items:center; gap:6px;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    color:var(--green-deep); font-weight:800; font-size:0.82rem;
+    padding:8px 14px; border-radius:999px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; overflow:hidden;
+    background:var(--green-deep);
+    color:var(--white);
+    padding:64px 0 74px;
+  }
+  .hero-buta-field{
+    position:absolute; inset:0; opacity:0.10; pointer-events:none;
+  }
+  .hero-buta-field .buta{ position:absolute; color:var(--gold-light); }
+  .hero-inner{ position:relative; display:flex; align-items:center; gap:48px; flex-wrap:wrap; }
+  .hero-text{ flex:1 1 420px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--gold-light); margin-bottom:16px;
+  }
+  .eyebrow .buta svg{ fill:var(--gold-light); }
+  .hero h1{
+    color:var(--white); font-size:3rem; line-height:1.08; margin-bottom:18px;
+  }
+  .hero h1 em{ color:var(--gold-light); font-style:normal; }
+  .hero p.sub{
+    font-size:1.08rem; color:#DCEBD8; max-width:520px; margin-bottom:28px;
+  }
+  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 26px; border-radius:999px; font-weight:800; font-size:0.95rem;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--gold); color:var(--green-deep); box-shadow:0 8px 20px rgba(217,164,65,0.35); }
+  .btn-outline{ background:transparent; border:1.5px solid rgba(255,255,255,0.5); color:var(--white); }
+  .hero-stats{ display:flex; gap:28px; margin-top:36px; flex-wrap:wrap; }
+  .hero-stats div strong{ display:block; font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--gold-light); }
+  .hero-stats div span{ font-size:0.78rem; color:#C9DDC4; }
+
+  .hero-plate{
+    flex:0 0 260px; width:260px; height:260px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #6E9B5E, var(--green-mid) 70%);
+    display:flex; align-items:center; justify-content:center; font-size:6.5rem;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25), inset 0 0 0 10px rgba(255,255,255,0.08);
+    margin:0 auto;
+  }
+
+  /* ===== SECTION HEADINGS ===== */
+  .section{ padding:60px 0; }
+  .section-head{ text-align:center; max-width:600px; margin:0 auto 40px; }
+  .section-head .eyebrow{ color:var(--gold); justify-content:center; }
+  .section-head .eyebrow .buta svg{ fill:var(--gold); }
+  .section-head h2{ font-size:2.2rem; margin-bottom:10px; }
+  .section-head p{ color:var(--text-soft); }
+
+  /* ===== CATEGORY TABS ===== */
+  .cat-tabs{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
+  .cat-tab{
+    background:var(--white); border:1.5px solid var(--green-pale); color:var(--text-dark);
+    padding:10px 20px; border-radius:999px; font-weight:700; font-size:0.9rem;
+    display:flex; align-items:center; gap:8px;
+    transition:all .18s;
+  }
+  .cat-tab:hover{ border-color:var(--gold); }
+  .cat-tab.active{ background:var(--green-deep); border-color:var(--green-deep); color:var(--white); }
+
+  /* ===== FOOD GRID ===== */
+  .food-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+    gap:24px;
+  }
+  .food-card{
+    background:var(--white); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow); display:flex; flex-direction:column;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .food-card:hover{ transform:translateY(-4px); box-shadow:0 16px 36px rgba(47,82,51,0.16); }
+  .food-media{
+    position:relative; height:150px; background:var(--green-pale);
+    display:flex; align-items:center; justify-content:center; font-size:4rem;
+  }
+  .fav-btn{
+    position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%;
+    background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center;
+    font-size:1.05rem; color:#C9C9C9; box-shadow:0 4px 10px rgba(0,0,0,0.12);
+    transition:color .15s, transform .15s;
+  }
+  .fav-btn:hover{ transform:scale(1.08); }
+  .fav-btn.active{ color:#E5533D; }
+  .food-body{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .food-cat-label{ font-size:0.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
+  .food-body h3{ font-size:1.25rem; }
+  .food-desc{ font-size:0.86rem; color:var(--text-soft); flex:1; }
+  .food-footer{ display:flex; align-items:center; justify-content:space-between; margin-top:6px; }
+  .price{ font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.3rem; color:var(--green-deep); }
+  .add-btn{
+    background:var(--green-deep); color:var(--white); width:38px; height:38px; border-radius:50%;
+    font-size:1.2rem; display:flex; align-items:center; justify-content:center;
+    transition:background .15s, transform .15s;
+  }
+  .add-btn:hover{ background:var(--gold); color:var(--green-deep); transform:scale(1.06); }
+
+  .empty-note{ text-align:center; color:var(--text-soft); padding:40px 0; grid-column:1/-1; }
+
+  /* ===== BONUS SECTION ===== */
+  .bonus-section{ background:var(--green-pale); }
+  .bonus-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:36px; }
+  .bonus-card{
+    background:var(--white); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow);
+  }
+  .bonus-card .buta{ width:2rem; height:2rem; color:var(--gold); margin-bottom:14px; }
+  .bonus-card .buta svg{ fill:var(--gold); }
+  .bonus-card h3{ font-size:1.2rem; margin-bottom:8px; }
+  .bonus-card p{ font-size:0.88rem; color:var(--text-soft); }
+  .bonus-banner{
+    background:var(--green-deep); border-radius:var(--radius); padding:30px 34px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px;
+    color:var(--white);
+  }
+  .bonus-banner .balance{ font-family:'Cormorant Garamond',serif; font-size:2.4rem; color:var(--gold-light); }
+
+  /* ===== FOOTER ===== */
+  footer{ background:var(--green-deep); color:#CFE0C9; padding:44px 0 26px; }
+  .footer-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; margin-bottom:30px; }
+  .footer-col h4{ color:var(--gold-light); font-family:'Cormorant Garamond',serif; font-size:1.15rem; margin-bottom:12px; }
+  .footer-col p, .footer-col li{ font-size:0.86rem; color:#C1D4BB; margin-bottom:6px; }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.12); padding-top:18px; text-align:center;
+    font-size:0.8rem; color:#9FB899;
+  }
+
+  /* ===== CART DRAWER ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(36,48,31,0.45); z-index:90;
+    opacity:0; pointer-events:none; transition:opacity .25s;
+  }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:400px; max-width:92vw;
+    background:var(--white); z-index:100; box-shadow:-14px 0 40px rgba(0,0,0,0.2);
+    transform:translateX(100%); transition:transform .3s ease; display:flex; flex-direction:column;
+  }
+  .drawer.show{ transform:translateX(0); }
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 22px; border-bottom:1px solid var(--green-pale);
+  }
+  .drawer-head h3{ font-size:1.4rem; }
+  .close-btn{ width:34px; height:34px; border-radius:50%; background:var(--green-pale); font-size:1.1rem; }
+  .drawer-body{ flex:1; overflow-y:auto; padding:18px 22px; }
+  .cart-item{ display:flex; gap:12px; padding:14px 0; border-bottom:1px solid #F1EEE3; }
+  .cart-item .thumb{ width:54px; height:54px; border-radius:12px; background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:1.7rem; flex-shrink:0; }
+  .cart-item-info{ flex:1; }
+  .cart-item-info h4{ font-size:0.98rem; margin-bottom:2px; font-weight:800; color:var(--text-dark); }
+  .cart-item-info .price{ font-size:0.95rem; }
+  .qty-control{ display:flex; align-items:center; gap:10px; margin-top:6px; }
+  .qty-control button{ width:24px; height:24px; border-radius:50%; background:var(--green-pale); font-weight:800; }
+  .remove-x{ font-size:0.78rem; color:#B65742; font-weight:700; margin-left:auto; align-self:flex-start; }
+
+  .drawer-foot{ padding:18px 22px 22px; border-top:1px solid var(--green-pale); }
+  .row-line{ display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:8px; color:var(--text-soft); }
+  .row-line.total{ font-size:1.15rem; font-weight:800; color:var(--text-dark); margin-top:10px; }
+  .delivery-opts{ display:flex; gap:8px; margin:14px 0; }
+  .delivery-opts button{
+    flex:1; padding:9px; border-radius:10px; background:var(--green-pale); font-weight:700; font-size:0.82rem; color:var(--text-dark);
+  }
+  .delivery-opts button.active{ background:var(--green-deep); color:var(--white); }
+  input.addr-input{
+    width:100%; padding:11px 14px; border-radius:10px; border:1.5px solid var(--green-pale);
+    font-family:inherit; font-size:0.88rem; margin-bottom:12px;
+  }
+  input.addr-input:focus{ outline:none; border-color:var(--gold); }
+  .checkout-btn{ width:100%; background:var(--gold); color:var(--green-deep); padding:14px; border-radius:999px; font-weight:800; font-size:1rem; }
+  .checkout-btn:hover{ background:var(--gold-light); }
+  .cart-empty, .fav-empty{ text-align:center; padding:50px 10px; color:var(--text-soft); }
+  .cart-empty .emoji, .fav-empty .emoji{ font-size:2.6rem; margin-bottom:10px; }
+
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--green-deep); color:var(--white); padding:14px 24px; border-radius:999px;
+    font-weight:700; font-size:0.9rem; z-index:200; opacity:0; pointer-events:none;
+    transition:opacity .25s, transform .25s; display:flex; align-items:center; gap:8px;
+    box-shadow:0 12px 26px rgba(0,0,0,0.25);
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  [data-fav-view] .food-grid .food-card{ display:none; }
+
+  @media(max-width:860px){
+    nav.main-nav{ display:none; }
+    .hero h1{ font-size:2.2rem; }
+    .hero-inner{ flex-direction:column; text-align:center; }
+    .hero-cta{ justify-content:center; }
+    .hero-stats{ justify-content:center; }
+    .bonus-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- inline buta svg template used everywhere -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="buta-shape" viewBox="0 0 64 64">
+    <path d="M32 4C18 4 10 16 12 28c1.4 8.4 8 12 8 20 0 6-4 9-4 9s6 3 12-1c5-3.3 6.6-9 6-15-1-9-9-13-9-21 0-6 4-11 7-13-2 0-2-3 0-3Z"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="header-inner container">
+    <div class="logo">
+      <span class="buta"><svg><use href="#buta-shape"/></svg></span>
+      <span>Süfrə</span>
+    </div>
+    <nav class="main-nav">
+      <a href="#menu" data-i18n="nav_menu">Menyu</a>
+      <a href="#bonus" data-i18n="nav_bonus">Bonus</a>
+      <a href="#haqqinda" data-i18n="nav_about">Haqqımızda</a>
+      <a href="#footer" data-i18n="nav_contact">Əlaqə</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch">
+        <button data-lang="az" class="active">AZ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+      </div>
+      <div class="bonus-pill">
+        <span>★</span><span id="bonusBalance">0</span> <span data-i18n="bonus_short">bal</span>
+      </div>
+      <button class="icon-btn" id="favBtn" title="Sevimlilər">
+        ♥<span class="badge" id="favCount" style="display:none;">0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" title="Səbət">
+        🛒<span class="badge" id="cartCount" style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-buta-field" id="butaField"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow"><span class="buta"><svg><use href="#buta-shape"/></svg></span><span data-i18n="hero_eyebrow">Milli Azərbaycan Mətbəxi</span></div>
+      <h1 data-i18n="hero_title">Ata-baba <em>dadı</em>, bu gün qapınızda</h1>
+      <p class="sub" data-i18n="hero_sub">Plovdan dolmaya, qutabdan paxlavaya qədər — Azərbaycanın ən sevilən milli yeməkləri, təzə hazırlanır və isti-isti çatdırılır.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary" data-i18n="hero_cta1">Menyuya bax</a>
+        <a href="#bonus" class="btn btn-outline" data-i18n="hero_cta2">Bonus proqramı</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>30+</strong><span data-i18n="stat1">milli yemək növü</span></div>
+        <div><strong>45 dəq</strong><span data-i18n="stat2">orta çatdırılma</span></div>
+        <div><strong>5%</strong><span data-i18n="stat3">hər sifarişdən bonus</span></div>
+      </div>
+    </div>
+    <div class="hero-plate">🍚</div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span class="buta"><svg><use href="#buta-shape"/></svg></span><span data-i18n="menu_eyebrow">Menyu</span></div>
+      <h2 data-i18n="menu_title">Süfrəmizdən seçin</h2>
+      <p data-i18n="menu_sub">Hər yemək ənənəvi resept və təzə məhsullarla hazırlanır.</p>
+    </div>
+
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="food-grid" id="foodGrid"></div>
+  </div>
+</section>
+
+<section class="section bonus-section" id="bonus">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span class="buta"><svg><use href="#buta-shape"/></svg></span><span data-i18n="bonus_eyebrow">Bonus proqramı</span></div>
+      <h2 data-i18n="bonus_title">Yediyiniz üçün mükafat qazanın</h2>
+      <p data-i18n="bonus_sub">Hər sifarişdən bonus bal toplayın, növbəti sifarişinizdə endirim kimi istifadə edin.</p>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <span class="buta"><svg><use href="#buta-shape"/></svg></span>
+        <h3 data-i18n="bonus_card1_title">1. Sifariş edin</h3>
+        <p data-i18n="bonus_card1_desc">İstədiyiniz milli yeməkləri səbətə əlavə edib sifarişi tamamlayın.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="buta"><svg><use href="#buta-shape"/></svg></span>
+        <h3 data-i18n="bonus_card2_title">2. Bal qazanın</h3>
+        <p data-i18n="bonus_card2_desc">Hər sifarişin 5%-i qədər bonus bal hesabınıza avtomatik yazılır.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="buta"><svg><use href="#buta-shape"/></svg></span>
+        <h3 data-i18n="bonus_card3_title">3. Endirim əldə edin</h3>
+        <p data-i18n="bonus_card3_desc">100 bal = 1 AZN endirim. Balınızı növbəti sifarişdə çatdırılma və ya yemək üçün istifadə edin.</p>
+      </div>
+    </div>
+    <div class="bonus-banner">
+      <div>
+        <div data-i18n="bonus_banner_label" style="font-size:0.85rem; color:#C9DDC4; margin-bottom:4px;">Cari bonus balınız</div>
+        <div class="balance"><span id="bonusBalance2">0</span> <span data-i18n="bonus_short">bal</span></div>
+      </div>
+      <a href="#menu" class="btn btn-primary" data-i18n="bonus_banner_cta">İndi sifariş ver</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="haqqinda">
+  <div class="container" style="display:flex; gap:40px; align-items:center; flex-wrap:wrap;">
+    <div style="flex:1 1 320px;">
+      <div class="eyebrow"><span class="buta"><svg><use href="#buta-shape"/></svg></span><span data-i18n="about_eyebrow">Haqqımızda</span></div>
+      <h2 style="margin-bottom:14px;" data-i18n="about_title">Nənəmizin mətbəxindən sizin masanıza</h2>
+      <p style="color:var(--text-soft); margin-bottom:14px;" data-i18n="about_p1">Süfrə komandası olaraq, Azərbaycanın hər bölgəsinin ənənəvi dadlarını bir platformada birləşdiririk. Plov, dolma, qutab və şirniyyatlar — hamısı təzə və məhəbbətlə hazırlanır.</p>
+      <p style="color:var(--text-soft);" data-i18n="about_p2">Sifarişiniz mətbəxdən çıxan kimi kuryerimiz yola düşür ki, yemək sizə isti çatsın.</p>
+    </div>
+    <div style="flex:0 0 260px; display:flex; justify-content:center; font-size:5.5rem;">🥘</div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Süfrə</h4>
+        <p data-i18n="footer_desc">Azərbaycan milli mətbəxi, qapınıza çatdırılır.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_menu_title">Menyu</h4>
+        <li data-i18n="cat_soup">Şorbalar</li>
+        <li data-i18n="cat_main">Əsas yeməklər</li>
+        <li data-i18n="cat_dessert">Şirniyyatlar</li>
+        <li data-i18n="cat_drink">İçkilər</li>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_contact_title">Əlaqə</h4>
+        <p>+994 12 000 00 00</p>
+        <p>info@sufre.az</p>
+        <p data-i18n="footer_address">Bakı, Azərbaycan</p>
+      </div>
+    </div>
+    <div class="footer-bottom" data-i18n="footer_bottom">© 2026 Süfrə. Bütün hüquqlar qorunur.</div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3 data-i18n="cart_title">Səbətim</h3>
+    <button class="close-btn" data-close="cart">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<!-- FAVORITES DRAWER -->
+<div class="drawer" id="favDrawer">
+  <div class="drawer-head">
+    <h3 data-i18n="fav_title">Sevimli yeməklər</h3>
+    <button class="close-btn" data-close="fav">✕</button>
+  </div>
+  <div class="drawer-body" id="favBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const FOODS = [
+  {id:1, cat:'main', emoji:'🍚', price:12.5,
+    name:{az:'Şah Plov',en:'Shah Plov',ru:'Шах-плов'},
+    desc:{az:'Şəfranlı düyü, ət, quru meyvə və şahanə təqdimat.',en:'Saffron rice with meat, dried fruit and a royal presentation.',ru:'Рис с шафраном, мясо, сухофрукты — королевская подача.'}},
+  {id:2, cat:'main', emoji:'🍇', price:9.8,
+    name:{az:'Yarpaq Dolması',en:'Grape Leaf Dolma',ru:'Долма в виноградных листьях'},
+    desc:{az:'Üzüm yarpağında bişmiş ət-düyü qiyməsi, qatıqla təqdim olunur.',en:'Minced meat and rice wrapped in grape leaves, served with yogurt.',ru:'Мясной фарш с рисом в виноградных листьях, подаётся с мацони.'}},
+  {id:3, cat:'main', emoji:'🥟', price:6.0,
+    name:{az:'Göy Qutab',en:'Herb Qutab',ru:'Кутаб с зеленью'},
+    desc:{az:'Nazik xəmir arasında təzə göyərti, sacda bişirilir.',en:'Thin flatbread filled with fresh herbs, cooked on a griddle.',ru:'Тонкая лепёшка с начинкой из свежей зелени, готовится на садже.'}},
+  {id:4, cat:'main', emoji:'🍢', price:10.5,
+    name:{az:'Lülə Kabab',en:'Lulya Kabab',ru:'Люля-кебаб'},
+    desc:{az:'Mangalda bişmiş ədviyyatlı qiymə kababı, təzə tərəvəzlə.',en:'Grilled spiced minced meat skewers with fresh vegetables.',ru:'Кебаб из пряного фарша на мангале, со свежими овощами.'}},
+  {id:5, cat:'main', emoji:'🥬', price:5.5,
+    name:{az:'Kükü',en:'Kuku Herb Frittata',ru:'Кюкю'},
+    desc:{az:'Göyərti və qoz qatılmış ənənəvi qəlyanaltı omlet.',en:'Traditional herb-and-walnut frittata, a beloved appetizer.',ru:'Традиционный омлет с зеленью и грецким орехом.'}},
+  {id:6, cat:'soup', emoji:'🍲', price:7.5,
+    name:{az:'Düşbərə',en:'Dushbara',ru:'Душбара'},
+    desc:{az:'Xırda xəmir kisəcikləri ilə ət suyunda bişmiş şorba.',en:'Tiny meat-filled dumplings simmered in a light broth.',ru:'Крошечные пельмешки с мясом в лёгком бульоне.'}},
+  {id:7, cat:'soup', emoji:'🍖', price:8.9,
+    name:{az:'Piti',en:'Piti',ru:'Пити'},
+    desc:{az:'Saxsı qabda quzu əti, noxud və şabalıdla bişirilən şorba.',en:'Lamb, chickpea and chestnut stew slow-cooked in a clay pot.',ru:'Тушёная баранина с нутом и каштаном в глиняном горшочке.'}},
+  {id:8, cat:'soup', emoji:'🍛', price:8.2,
+    name:{az:'Bozbaş',en:'Bozbash',ru:'Бозбаш'},
+    desc:{az:'Noxud və ətlə bişən sıx, ədviyyatlı şorba.',en:'A hearty, spiced lamb and chickpea soup.',ru:'Наваристый суп из баранины с нутом и специями.'}},
+  {id:9, cat:'dessert', emoji:'🥮', price:4.5,
+    name:{az:'Şəkərbura',en:'Shekerbura',ru:'Шекербура'},
+    desc:{az:'Qoz içi ilə doldurulmuş hilal formalı bayram şirniyyatı.',en:'Crescent-shaped festive pastry filled with sweetened walnuts.',ru:'Праздничная выпечка в форме полумесяца с ореховой начинкой.'}},
+  {id:10, cat:'dessert', emoji:'🧁', price:4.8,
+    name:{az:'Paxlava',en:'Pakhlava',ru:'Пахлава'},
+    desc:{az:'Şəfranlı, qoz-fındıqlı, romb formalı təbəqəli şirniyyat.',en:'Diamond-cut layered pastry with saffron syrup and nuts.',ru:'Слоёная выпечка ромбами с шафрановым сиропом и орехами.'}},
+  {id:11, cat:'drink', emoji:'🥛', price:2.0,
+    name:{az:'Ayran',en:'Ayran',ru:'Айран'},
+    desc:{az:'Təzə südlü, sərinləşdirici ənənəvi içki.',en:'A refreshing traditional yogurt drink.',ru:'Освежающий традиционный кисломолочный напиток.'}},
+  {id:12, cat:'drink', emoji:'🍹', price:3.0,
+    name:{az:'Nar Şərbəti',en:'Pomegranate Sherbet',ru:'Гранатовый шербет'},
+    desc:{az:'Təzə nar dənələrindən hazırlanmış şirin sərinləşdirici.',en:'Sweet cooler made from fresh pomegranate seeds.',ru:'Сладкий охлаждающий напиток из свежих зёрен граната.'}},
+];
+
+const CATS = [
+  {id:'all', az:'Hamısı', en:'All', ru:'Все'},
+  {id:'soup', az:'Şorbalar', en:'Soups', ru:'Супы'},
+  {id:'main', az:'Əsas yeməklər', en:'Main dishes', ru:'Основные блюда'},
+  {id:'dessert', az:'Şirniyyatlar', en:'Desserts', ru:'Десерты'},
+  {id:'drink', az:'İçkilər', en:'Drinks', ru:'Напитки'},
+];
+
+const I18N = {
+  az:{
+    nav_menu:'Menyu', nav_bonus:'Bonus', nav_about:'Haqqımızda', nav_contact:'Əlaqə',
+    hero_eyebrow:'Milli Azərbaycan Mətbəxi',
+    hero_title:'Ata-baba <em>dadı</em>, bu gün qapınızda',
+    hero_sub:'Plovdan dolmaya, qutabdan paxlavaya qədər — Azərbaycanın ən sevilən milli yeməkləri, təzə hazırlanır və isti-isti çatdırılır.',
+    hero_cta1:'Menyuya bax', hero_cta2:'Bonus proqramı',
+    stat1:'milli yemək növü', stat2:'orta çatdırılma', stat3:'hər sifarişdən bonus',
+    menu_eyebrow:'Menyu', menu_title:'Süfrəmizdən seçin', menu_sub:'Hər yemək ənənəvi resept və təzə məhsullarla hazırlanır.',
+    add:'Əlavə et', bonus_short:'bal',
+    bonus_eyebrow:'Bonus proqramı', bonus_title:'Yediyiniz üçün mükafat qazanın',
+    bonus_sub:'Hər sifarişdən bonus bal toplayın, növbəti sifarişinizdə endirim kimi istifadə edin.',
+    bonus_card1_title:'1. Sifariş edin', bonus_card1_desc:'İstədiyiniz milli yeməkləri səbətə əlavə edib sifarişi tamamlayın.',
+    bonus_card2_title:'2. Bal qazanın', bonus_card2_desc:'Hər sifarişin 5%-i qədər bonus bal hesabınıza avtomatik yazılır.',
+    bonus_card3_title:'3. Endirim əldə edin', bonus_card3_desc:'100 bal = 1 AZN endirim. Balınızı növbəti sifarişdə çatdırılma və ya yemək üçün istifadə edin.',
+    bonus_banner_label:'Cari bonus balınız', bonus_banner_cta:'İndi sifariş ver',
+    about_eyebrow:'Haqqımızda', about_title:'Nənəmizin mətbəxindən sizin masanıza',
+    about_p1:'Süfrə komandası olaraq, Azərbaycanın hər bölgəsinin ənənəvi dadlarını bir platformada birləşdiririk. Plov, dolma, qutab və şirniyyatlar — hamısı təzə və məhəbbətlə hazırlanır.',
+    about_p2:'Sifarişiniz mətbəxdən çıxan kimi kuryerimiz yola düşür ki, yemək sizə isti çatsın.',
+    footer_desc:'Azərbaycan milli mətbəxi, qapınıza çatdırılır.', footer_menu_title:'Menyu', footer_contact_title:'Əlaqə',
+    footer_address:'Bakı, Azərbaycan', footer_bottom:'© 2026 Süfrə. Bütün hüquqlar qorunur.',
+    cat_all:'Hamısı', cat_soup:'Şorbalar', cat_main:'Əsas yeməklər', cat_dessert:'Şirniyyatlar', cat_drink:'İçkilər',
+    cart_title:'Səbətim', cart_empty_t:'Səbətiniz boşdur', cart_empty_d:'Menyudan sevdiyiniz yeməkləri əlavə edin.',
+    subtotal:'Ara cəm', delivery:'Çatdırılma', delivery_free:'Pulsuz', total:'Ümumi məbləğ',
+    delivery_standard:'Standart (45 dəq)', delivery_fast:'Sürətli (25 dəq)',
+    addr_placeholder:'Çatdırılma ünvanını daxil edin...',
+    bonus_earn_txt:'Bu sifarişdən qazanacağınız bonus:',
+    checkout:'Sifarişi tamamla',
+    fav_title:'Sevimli yeməklər', fav_empty_t:'Sevimli yeməyiniz yoxdur', fav_empty_d:'Ürək ikonuna klikləyərək yemək əlavə edin.',
+    toast_added:'səbətə əlavə edildi', toast_fav_add:'sevimlilərə əlavə edildi', toast_fav_rm:'sevimlilərdən silindi',
+    toast_order:'Sifarişiniz qəbul edildi! Nuş olsun 🍽',
+    free_delivery_hint:'25 AZN-dən yuxarı sifarişlərdə çatdırılma pulsuzdur',
+  },
+  en:{
+    nav_menu:'Menu', nav_bonus:'Bonus', nav_about:'About', nav_contact:'Contact',
+    hero_eyebrow:'Azerbaijani National Cuisine',
+    hero_title:'The taste of tradition, <em>at your door</em> today',
+    hero_sub:'From plov to dolma, from qutab to pakhlava — Azerbaijan\\'s most loved national dishes, freshly made and delivered hot.',
+    hero_cta1:'View menu', hero_cta2:'Bonus program',
+    stat1:'national dishes', stat2:'average delivery', stat3:'bonus on every order',
+    menu_eyebrow:'Menu', menu_title:'Choose from our table', menu_sub:'Every dish is made with traditional recipes and fresh ingredients.',
+    add:'Add', bonus_short:'pts',
+    bonus_eyebrow:'Bonus program', bonus_title:'Get rewarded for every meal',
+    bonus_sub:'Collect bonus points on every order and use them as a discount next time.',
+    bonus_card1_title:'1. Place an order', bonus_card1_desc:'Add your favorite national dishes to the cart and check out.',
+    bonus_card2_title:'2. Earn points', bonus_card2_desc:'5% of every order is automatically credited as bonus points.',
+    bonus_card3_title:'3. Get a discount', bonus_card3_desc:'100 points = 1 AZN off. Use your points on delivery or food next time.',
+    bonus_banner_label:'Your current bonus balance', bonus_banner_cta:'Order now',
+    about_eyebrow:'About us', about_title:'From grandmother\\'s kitchen to your table',
+    about_p1:'At Süfrə, we bring together the traditional flavors of every region of Azerbaijan on one platform. Plov, dolma, qutab and desserts — all made fresh, with love.',
+    about_p2:'The moment your order leaves the kitchen, our courier is on the way, so your food arrives hot.',
+    footer_desc:'Azerbaijani national cuisine, delivered to your door.', footer_menu_title:'Menu', footer_contact_title:'Contact',
+    footer_address:'Baku, Azerbaijan', footer_bottom:'© 2026 Süfrə. All rights reserved.',
+    cat_all:'All', cat_soup:'Soups', cat_main:'Main dishes', cat_dessert:'Desserts', cat_drink:'Drinks',
+    cart_title:'My Cart', cart_empty_t:'Your cart is empty', cart_empty_d:'Add your favorite dishes from the menu.',
+    subtotal:'Subtotal', delivery:'Delivery', delivery_free:'Free', total:'Total',
+    delivery_standard:'Standard (45 min)', delivery_fast:'Express (25 min)',
+    addr_placeholder:'Enter delivery address...',
+    bonus_earn_txt:'Bonus you\\'ll earn on this order:',
+    checkout:'Complete order',
+    fav_title:'Favorite dishes', fav_empty_t:'No favorites yet', fav_empty_d:'Tap the heart icon to add a dish here.',
+    toast_added:'added to cart', toast_fav_add:'added to favorites', toast_fav_rm:'removed from favorites',
+    toast_order:'Your order has been placed! Enjoy your meal 🍽',
+    free_delivery_hint:'Free delivery on orders over 25 AZN',
+  },
+  ru:{
+    nav_menu:'Меню', nav_bonus:'Бонус', nav_about:'О нас', nav_contact:'Контакты',
+    hero_eyebrow:'Национальная кухня Азербайджана',
+    hero_title:'Вкус традиций <em>у вашей двери</em>',
+    hero_sub:'От плова до долмы, от кутаба до пахлавы — самые любимые национальные блюда Азербайджана, свежеприготовленные и доставленные горячими.',
+    hero_cta1:'Смотреть меню', hero_cta2:'Бонусная программа',
+    stat1:'национальных блюд', stat2:'среднее время доставки', stat3:'бонус с каждого заказа',
+    menu_eyebrow:'Меню', menu_title:'Выберите с нашего стола', menu_sub:'Каждое блюдо готовится по традиционному рецепту из свежих продуктов.',
+    add:'Добавить', bonus_short:'балл',
+    bonus_eyebrow:'Бонусная программа', bonus_title:'Получайте награду за каждый заказ',
+    bonus_sub:'Копите бонусные баллы с каждого заказа и используйте их как скидку в следующий раз.',
+    bonus_card1_title:'1. Оформите заказ', bonus_card1_desc:'Добавьте любимые национальные блюда в корзину и оформите заказ.',
+    bonus_card2_title:'2. Получайте баллы', bonus_card2_desc:'5% от суммы заказа автоматически начисляется в виде бонусных баллов.',
+    bonus_card3_title:'3. Получите скидку', bonus_card3_desc:'100 баллов = 1 AZN скидки. Используйте баллы на доставку или еду в следующий раз.',
+    bonus_banner_label:'Ваш текущий бонусный баланс', bonus_banner_cta:'Заказать сейчас',
+    about_eyebrow:'О нас', about_title:'Из бабушкиной кухни — к вашему столу',
+    about_p1:'Команда Süfrə объединяет традиционные вкусы всех регионов Азербайджана на одной платформе. Плов, долма, кутаб и десерты — всё готовится свежим и с любовью.',
+    about_p2:'Как только заказ покидает кухню, наш курьер уже в пути, чтобы еда доехала горячей.',
+    footer_desc:'Национальная кухня Азербайджана с доставкой на дом.', footer_menu_title:'Меню', footer_contact_title:'Контакты',
+    footer_address:'Баку, Азербайджан', footer_bottom:'© 2026 Süfrə. Все права защищены.',
+    cat_all:'Все', cat_soup:'Супы', cat_main:'Основные блюда', cat_dessert:'Десерты', cat_drink:'Напитки',
+    cart_title:'Моя корзина', cart_empty_t:'Ваша корзина пуста', cart_empty_d:'Добавьте любимые блюда из меню.',
+    subtotal:'Промежуточный итог', delivery:'Доставка', delivery_free:'Бесплатно', total:'Итого',
+    delivery_standard:'Стандартная (45 мин)', delivery_fast:'Экспресс (25 мин)',
+    addr_placeholder:'Введите адрес доставки...',
+    bonus_earn_txt:'Бонус за этот заказ:',
+    checkout:'Оформить заказ',
+    fav_title:'Любимые блюда', fav_empty_t:'Пока нет избранного', fav_empty_d:'Нажмите на сердечко, чтобы добавить блюдо.',
+    toast_added:'добавлено в корзину', toast_fav_add:'добавлено в избранное', toast_fav_rm:'удалено из избранного',
+    toast_order:'Ваш заказ принят! Приятного аппетита 🍽',
+    free_delivery_hint:'Бесплатная доставка при заказе от 25 AZN',
+  }
+};
+
+/* ===================== STATE ===================== */
+let lang = 'az';
+let activeCat = 'all';
+let cart = {};       // {foodId: qty}
+let favorites = new Set();
+let bonusBalance = 0;
+let deliveryMode = 'standard'; // standard | fast
+const DELIVERY_FEE = 3.0;
+const FREE_DELIVERY_MIN = 25.0;
+const BONUS_RATE = 0.05;
+
+/* ===================== HELPERS ===================== */
+function t(key){ return I18N[lang][key] ?? key; }
+function fmt(n){ return n.toFixed(2) + ' AZN'; }
+function foodName(f){ return f.name[lang]; }
+function foodDesc(f){ return f.desc[lang]; }
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=> el.classList.remove('show'), 2200);
+}
+
+/* ===================== RENDER: BUTA FIELD ===================== */
+function renderButaField(){
+  const field = document.getElementById('butaField');
+  let html = '';
+  const positions = [
+    {top:'5%',left:'8%',size:70,rot:-15}, {top:'60%',left:'2%',size:50,rot:20},
+    {top:'15%',left:'85%',size:90,rot:10}, {top:'70%',left:'80%',size:60,rot:-25},
+    {top:'40%',left:'45%',size:40,rot:15}, {top:'85%',left:'40%',size:55,rot:-10},
+  ];
+  positions.forEach(p=>{
+    html += `<span class="buta" style="top:${p.top};left:${p.left};width:${p.size}px;height:${p.size}px;transform:rotate(${p.rot}deg);"><svg><use href="#buta-shape"/></svg></span>`;
+  });
+  field.innerHTML = html;
+}
+
+/* ===================== RENDER: CATEGORY TABS ===================== */
+function renderCatTabs(){
+  const wrap = document.getElementById('catTabs');
+  wrap.innerHTML = CATS.map(c=>
+    `<button class="cat-tab ${c.id===activeCat?'active':''}" data-cat="${c.id}">${c[lang]}</button>`
+  ).join('');
+  wrap.querySelectorAll('.cat-tab').forEach(btn=>{
+    btn.onclick = ()=>{ activeCat = btn.dataset.cat; renderCatTabs(); renderFoodGrid(); };
+  });
+}
+
+/* ===================== RENDER: FOOD GRID ===================== */
+function renderFoodGrid(){
+  const grid = document.getElementById('foodGrid');
+  const list = FOODS.filter(f=> activeCat==='all' || f.cat===activeCat);
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty-note">—</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(f=>{
+    const isFav = favorites.has(f.id);
+    const catLabel = CATS.find(c=>c.id===f.cat)[lang];
+    return `
+    <div class="food-card">
+      <div class="food-media">
+        ${f.emoji}
+        <button class="fav-btn ${isFav?'active':''}" data-fav="${f.id}">♥</button>
+      </div>
+      <div class="food-body">
+        <span class="food-cat-label">${catLabel}</span>
+        <h3>${foodName(f)}</h3>
+        <p class="food-desc">${foodDesc(f)}</p>
+        <div class="food-footer">
+          <span class="price">${fmt(f.price)}</span>
+          <button class="add-btn" data-add="${f.id}">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.querySelectorAll('[data-add]').forEach(btn=>{
+    btn.onclick = ()=> addToCart(parseInt(btn.dataset.add));
+  });
+  grid.querySelectorAll('[data-fav]').forEach(btn=>{
+    btn.onclick = ()=> toggleFav(parseInt(btn.dataset.fav));
+  });
+}
+
+/* ===================== CART LOGIC ===================== */
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1;
+  const f = FOODS.find(x=>x.id===id);
+  showToast(`${f.emoji} ${foodName(f)} ${t('toast_added')}`);
+  updateCounts();
+  renderCartDrawer();
+}
+function changeQty(id, delta){
+  if(!cart[id]) return;
+  cart[id]+=delta;
+  if(cart[id]<=0) delete cart[id];
+  updateCounts();
+  renderCartDrawer();
+}
+function removeFromCart(id){
+  delete cart[id];
+  updateCounts();
+  renderCartDrawer();
+}
+function cartItemsArr(){
+  return Object.entries(cart).map(([id,qty])=>({food:FOODS.find(f=>f.id==id), qty}));
+}
+function cartSubtotal(){
+  return cartItemsArr().reduce((sum,it)=> sum + it.food.price*it.qty, 0);
+}
+function updateCounts(){
+  const totalQty = Object.values(cart).reduce((a,b)=>a+b,0);
+  const cartCountEl = document.getElementById('cartCount');
+  cartCountEl.textContent = totalQty;
+  cartCountEl.style.display = totalQty>0 ? 'flex':'none';
+
+  const favCountEl = document.getElementById('favCount');
+  favCountEl.textContent = favorites.size;
+  favCountEl.style.display = favorites.size>0 ? 'flex':'none';
+}
+
+function renderCartDrawer(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  const items = cartItemsArr();
+
+  if(items.length===0){
+    body.innerHTML = `<div class="cart-empty"><div class="emoji">🛒</div><strong>${t('cart_empty_t')}</strong><p>${t('cart_empty_d')}</p></div>`;
+    foot.innerHTML = '';
+    return;
+  }
+
+  body.innerHTML = items.map(it=>`
+    <div class="cart-item">
+      <div class="thumb">${it.food.emoji}</div>
+      <div class="cart-item-info">
+        <h4>${foodName(it.food)}</h4>
+        <span class="price">${fmt(it.food.price)}</span>
+        <div class="qty-control">
+          <button data-qty-minus="${it.food.id}">−</button>
+          <span>${it.qty}</span>
+          <button data-qty-plus="${it.food.id}">+</button>
+        </div>
+      </div>
+      <button class="remove-x" data-remove="${it.food.id}">✕</button>
+    </div>
+  `).join('');
+
+  body.querySelectorAll('[data-qty-plus]').forEach(b=> b.onclick=()=>changeQty(parseInt(b.dataset.qtyPlus),1));
+  body.querySelectorAll('[data-qty-minus]').forEach(b=> b.onclick=()=>changeQty(parseInt(b.dataset.qtyMinus),-1));
+  body.querySelectorAll('[data-remove]').forEach(b=> b.onclick=()=>removeFromCart(parseInt(b.dataset.remove)));
+
+  const subtotal = cartSubtotal();
+  const deliveryFee = subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+  const total = subtotal + deliveryFee;
+  const earn = Math.round(total * BONUS_RATE * 100);
+
+  foot.innerHTML = `
+    <div class="delivery-opts">
+      <button data-delivery="standard" class="${deliveryMode==='standard'?'active':''}">${t('delivery_standard')}</button>
+      <button data-delivery="fast" class="${deliveryMode==='fast'?'active':''}">${t('delivery_fast')}</button>
+    </div>
+    <input class="addr-input" placeholder="${t('addr_placeholder')}" />
+    <div class="row-line"><span>${t('subtotal')}</span><span>${fmt(subtotal)}</span></div>
+    <div class="row-line"><span>${t('delivery')}</span><span>${deliveryFee===0 ? t('delivery_free') : fmt(deliveryFee)}</span></div>
+    <div class="row-line total"><span>${t('total')}</span><span>${fmt(total)}</span></div>
+    <div class="row-line" style="color:var(--gold); font-weight:700;"><span>${t('bonus_earn_txt')}</span><span>+${earn} ${t('bonus_short')}</span></div>
+    <button class="checkout-btn" id="checkoutBtn">${t('checkout')}</button>
+  `;
+
+  foot.querySelectorAll('[data-delivery]').forEach(b=>{
+    b.onclick = ()=>{ deliveryMode = b.dataset.delivery; renderCartDrawer(); };
+  });
+  document.getElementById('checkoutBtn').onclick = ()=> completeOrder(total, earn);
+}
+
+function completeOrder(total, earn){
+  bonusBalance += earn;
+  document.getElementById('bonusBalance').textContent = bonusBalance;
+  document.getElementById('bonusBalance2').textContent = bonusBalance;
+  cart = {};
+  updateCounts();
+  renderCartDrawer();
+  showToast(t('toast_order'));
+  closeDrawer('cart');
+}
+
+/* ===================== FAVORITES LOGIC ===================== */
+function toggleFav(id){
+  const f = FOODS.find(x=>x.id===id);
+  if(favorites.has(id)){
+    favorites.delete(id);
+    showToast(`${f.emoji} ${foodName(f)} ${t('toast_fav_rm')}`);
+  } else {
+    favorites.add(id);
+    showToast(`${f.emoji} ${foodName(f)} ${t('toast_fav_add')}`);
+  }
+  updateCounts();
+  renderFoodGrid();
+  renderFavDrawer();
+}
+function renderFavDrawer(){
+  const body = document.getElementById('favBody');
+  if(favorites.size===0){
+    body.innerHTML = `<div class="fav-empty"><div class="emoji">♥</div><strong>${t('fav_empty_t')}</strong><p>${t('fav_empty_d')}</p></div>`;
+    return;
+  }
+  const items = FOODS.filter(f=>favorites.has(f.id));
+  body.innerHTML = items.map(f=>`
+    <div class="cart-item">
+      <div class="thumb">${f.emoji}</div>
+      <div class="cart-item-info">
+        <h4>${foodName(f)}</h4>
+        <span class="price">${fmt(f.price)}</span>
+      </div>
+      <button class="add-btn" style="width:32px;height:32px;font-size:1rem;" data-favadd="${f.id}">+</button>
+    </div>
+  `).join('');
+  body.querySelectorAll('[data-favadd]').forEach(b=> b.onclick=()=> addToCart(parseInt(b.dataset.favadd)));
+}
+
+/* ===================== DRAWERS ===================== */
+function openDrawer(which){
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById(which==='cart'?'cartDrawer':'favDrawer').classList.add('show');
+}
+function closeDrawer(which){
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById(which==='cart'?'cartDrawer':'favDrawer').classList.remove('show');
+}
+document.getElementById('cartBtn').onclick = ()=> openDrawer('cart');
+document.getElementById('favBtn').onclick = ()=> openDrawer('fav');
+document.getElementById('overlay').onclick = ()=>{ closeDrawer('cart'); closeDrawer('fav'); };
+document.querySelectorAll('[data-close]').forEach(b=> b.onclick = ()=> closeDrawer(b.dataset.close));
+
+/* ===================== LANGUAGE SWITCH ===================== */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    if(I18N[lang][key] !== undefined) el.innerHTML = I18N[lang][key];
+  });
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lang===lang);
+  });
+  renderCatTabs();
+  renderFoodGrid();
+  renderCartDrawer();
+  renderFavDrawer();
+}
+document.querySelectorAll('.lang-switch button').forEach(btn=>{
+  btn.onclick = ()=>{ lang = btn.dataset.lang; applyLang(); };
+});
+
+/* ===================== INIT ===================== */
+renderButaField();
+renderCatTabs();
+renderFoodGrid();
+renderCartDrawer();
+renderFavDrawer();
+updateCounts();
+</script>
+</body>
+</html>
